@@ -95,7 +95,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:var(--font-body);
-  font-size:18px;line-height:1.65;overflow-x:hidden;
+  font-size:18px;line-height:1.65;overflow-x:clip;
 }
 h1,h2,h3{line-height:1.22;margin:0 0 .5em;font-weight:700;letter-spacing:-.02em}
 p{margin:.5em 0}
@@ -826,6 +826,11 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
   .scam-card:nth-child(7):last-child{grid-column:2}
 }
 
+
+/* v3.2 — sticky-safe body + centered sections + wider content (fixes blank right side) */
+.sec{margin:clamp(44px,9vw,84px) auto}
+.wrap{max-width:1000px}
+.nav-inner{max-width:1000px}
 </style>
 </head>
 
