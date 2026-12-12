@@ -839,6 +839,17 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
 /* v3.4 — LIVE ticker becomes the top line of the sticky header */
 .nav > .ticker{margin:0;border-radius:0;border-left:0;border-right:0;border-top:0;
   border-bottom:1px solid var(--border);background:transparent;box-shadow:none}
+
+/* v3.5 — make the top ticker line clearly visible */
+.nav > .ticker{background:#04091A;min-height:50px;
+  border-bottom:1px solid rgba(34,211,238,.45);
+  box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.nav > .ticker .tk-item{color:#F2F7FF;font-size:.93rem;font-weight:600}
+.nav > .ticker .live-pill{padding:0 18px;font-size:.76rem;
+  background:linear-gradient(90deg,#D32F2F,#A31515);
+  box-shadow:0 0 16px rgba(211,47,47,.55), inset 0 0 8px rgba(255,255,255,.12);
+  text-shadow:0 0 6px rgba(255,255,255,.3)}
+.nav > .ticker .tk-dot{background:#22D3EE;box-shadow:0 0 8px rgba(34,211,238,.85)}
 </style>
 </head>
 
