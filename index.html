@@ -750,6 +750,82 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
   .intro-bars i{transition:none}
 }
 
+
+/* ============================================================
+   TOP BAR + FOOTER WOW (redesign v3.1)
+   ============================================================ */
+/* scroll-progress line at the very top */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;pointer-events:none;
+  border-radius:0 3px 3px 0;background:linear-gradient(90deg,#22D3EE,#38BDF8 50%,#FF8A2B);
+  box-shadow:0 0 12px rgba(34,211,238,.75);transition:width .12s linear}
+
+/* floating glass pill navbar */
+.nav{background:linear-gradient(180deg,rgba(7,11,22,.92),rgba(7,11,22,.55) 75%,transparent);
+  border-bottom:0}
+.nav-inner{max-width:1060px;margin:8px auto 0;padding:6px 10px 6px 16px;min-height:60px;
+  background:rgba(16,26,51,.72);border:1px solid var(--border);border-radius:999px;
+  box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px)}
+.brand .logo{filter:drop-shadow(0 0 8px rgba(103,232,249,.5));animation:logoGlow 3.2s ease-in-out infinite}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(103,232,249,.35))}
+  50%{filter:drop-shadow(0 0 13px rgba(103,232,249,.85))}}
+.nav-links{display:none;gap:2px}
+@media (min-width:940px){.nav-links{display:flex}}
+.nav-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 15px;border-radius:999px;
+  color:var(--muted);font-size:.9rem;font-weight:700;text-decoration:none;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.08);text-decoration:none}
+.nav-links a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nav-cta{position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(255,138,43,.35)}
+.nav-cta::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 72%);
+  transform:translateX(-130%);animation:ctaShine 4s ease-in-out infinite}
+@keyframes ctaShine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+
+/* footer: two filled columns + glow + giant watermark */
+.site-footer{position:relative;overflow:hidden;padding:0 0 110px;
+  background:
+    radial-gradient(70% 90% at 12% 0%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(55% 75% at 92% 100%,rgba(255,138,43,.13),transparent 65%),
+    #0A1122}
+.site-footer::before{content:"रुको";position:absolute;right:-2%;bottom:-8%;
+  font-family:var(--font-display);font-weight:700;font-size:clamp(150px,27vw,330px);line-height:1;
+  color:rgba(103,232,249,.055);pointer-events:none;user-select:none}
+.site-footer .foot-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.site-footer .wrap{position:relative;z-index:1}
+.foot-layout{display:grid;gap:30px;padding-top:46px}
+@media (min-width:820px){.foot-layout{grid-template-columns:1.3fr .9fr;gap:42px}}
+.site-footer .foot-info .brand-line{font-family:var(--font-display);
+  font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:-.01em;margin:0 0 12px;
+  background:linear-gradient(100deg,#fff 25%,#67E8F9 70%,#FFAF5F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-info p{max-width:58ch}
+.foot-help{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,138,43,.5);
+  border-radius:24px;padding:22px 24px;align-self:start;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07)}
+.site-footer .foot-help-t{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 8px}
+.foot-911{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);
+  font-size:clamp(2.1rem,6vw,2.7rem);font-weight:700;color:#fff;letter-spacing:.02em;
+  text-decoration:none;line-height:1.1;transition:color .2s,transform .2s}
+.foot-911:hover{color:#FFAF5F;text-decoration:none;transform:translateY(-2px)}
+.site-footer .foot-help-p{font-size:.9rem;color:#C7D5F5;margin:8px 0 12px;max-width:40ch}
+.foot-cc{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;
+  color:#67E8F9;border-bottom:1px dashed rgba(103,232,249,.55);padding-bottom:2px;text-decoration:none;
+  transition:color .2s,border-color .2s}
+.foot-cc:hover{color:#fff;border-color:#fff}
+.foot-quick{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding-top:15px;
+  border-top:1px dashed rgba(255,255,255,.2)}
+.foot-quick a{font-size:.9rem;font-weight:700;color:#67E8F9;text-decoration:none;
+  display:inline-block;transition:color .2s,transform .2s}
+.foot-quick a:hover{color:#fff;transform:translateY(-2px);text-decoration:none}
+
+/* fill the lone 7th scam card on wide screens (was leaving a blank cell) */
+@media (min-width:860px){
+  .scam-grid{grid-template-columns:repeat(3,1fr)}
+  .scam-card:nth-child(7):last-child{grid-column:2}
+}
+
 </style>
 </head>
 
@@ -767,6 +843,8 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
   </defs>
 </svg>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <!-- ========================= STICKY NAV ========================= -->
 <header class="nav" id="topbar">
   <div class="nav-inner">
@@ -777,6 +855,11 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
       </svg>
       <span>Scam Check<small data-i18n="brandSub">माता-पिता की रक्षा</small></span>
     </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#checker" data-i18n="navCheck">चेकर</a>
+      <a href="#knowScams" data-i18n="navScams">स्कैम पहचानिए</a>
+      <a href="#staySafe" data-i18n="navSafe">सुरक्षा</a>
+    </nav>
     <div class="nav-actions">
       <div class="lang-toggle" role="group" aria-label="Language / भाषा">
         <button type="button" class="lang-btn" data-lang="hi" aria-pressed="true">हिंदी</button>
@@ -1065,13 +1148,27 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
 
 <!-- ========================= FOOTER ========================= -->
 <footer class="site-footer">
-  <div class="wrap">
-    <p class="brand-line">Scam Check – Protect Your Parents · Ruko</p>
-    <!-- Disclaimer is permanently shown in BOTH languages -->
-    <p class="disc" lang="hi">यह एक मदद करने वाला टूल है, सरकारी सेवा नहीं, और यह नये स्कैम छोड़ भी सकता है। शक हो तो 1930 पर कॉल कीजिए।</p>
-    <p class="disc" lang="en">This is a helper tool, not an official government service, and it can miss new scams. When in doubt, call 1930.</p>
-    <p data-i18n="footerNoTrack">कोई लॉगिन नहीं • कोई विज्ञापन नहीं • कोई ट्रैकिंग नहीं • कोई डेटा सेव नहीं।</p>
-    <p class="intro-replay-row"><button type="button" class="foot-replay" id="introReplay" data-i18n="introReplay">इंट्रो दोबारा देखें</button></p>
+  <div class="foot-decor" aria-hidden="true"><span class="fx-orb a"></span><span class="fx-orb b"></span></div>
+  <div class="wrap foot-layout">
+    <div class="foot-info">
+      <p class="brand-line">Scam Check – Protect Your Parents · Ruko</p>
+      <!-- Disclaimer is permanently shown in BOTH languages -->
+      <p class="disc" lang="hi">यह एक मदद करने वाला टूल है, सरकारी सेवा नहीं, और यह नये स्कैम छोड़ भी सकता है। शक हो तो 1930 पर कॉल कीजिए।</p>
+      <p class="disc" lang="en">This is a helper tool, not an official government service, and it can miss new scams. When in doubt, call 1930.</p>
+      <p data-i18n="footerNoTrack">कोई लॉगिन नहीं • कोई विज्ञापन नहीं • कोई ट्रैकिंग नहीं • कोई डेटा सेव नहीं।</p>
+      <p class="intro-replay-row"><button type="button" class="foot-replay" id="introReplay" data-i18n="introReplay">इंट्रो दोबारा देखें</button></p>
+    </div>
+    <aside class="foot-help">
+      <p class="foot-help-t" data-i18n="footHelp">ज़रूरत पड़े तो</p>
+      <a class="foot-911" href="tel:1930">☎ 1930</a>
+      <p class="foot-help-p" data-i18n="footHelpP">साइबर क्राइम हेल्पलाइन — मुफ़्त, दिन-रात।</p>
+      <a class="foot-cc" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in ↗</a>
+      <ul class="foot-quick">
+        <li><a href="#checker" data-i18n="navCheck">चेकर</a></li>
+        <li><a href="#knowScams" data-i18n="navScams">स्कैम पहचानिए</a></li>
+        <li><a href="#staySafe" data-i18n="navSafe">सुरक्षा</a></li>
+      </ul>
+    </aside>
   </div>
 </footer>
 
@@ -1787,6 +1884,12 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
       introCta: 'चेकर आज़माएँ',
       introPauseAl: 'इंट्रो रोकें',
       introSoundAl: 'आवाज़ बंद करें',
+      /* --- NEW: top bar + footer --- */
+      navCheck: 'चेकर',
+      navScams: 'स्कैम पहचानिए',
+      navSafe: 'सुरक्षा',
+      footHelp: 'ज़रूरत पड़े तो',
+      footHelpP: 'साइबर क्राइम हेल्पलाइन — मुफ़्त, दिन-रात।',
       heroTitle: 'स्कैम मत फँसिए। क्लिक से पहले रुको।',
       heroLede: 'संदिग्ध मैसेज चेक कीजिए, वजह जानिए, और आगे क्या करना है — शांति से। रुको हर सवाल का जवाब भी देता है।',
       heroChatBtn: 'रुको से बात करें',
@@ -1919,6 +2022,12 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
       introCta: 'Try the checker',
       introPauseAl: 'Pause intro',
       introSoundAl: 'Mute sound',
+      /* --- NEW: top bar + footer --- */
+      navCheck: 'Checker',
+      navScams: 'Know the scams',
+      navSafe: 'Stay safe',
+      footHelp: 'When you need help',
+      footHelpP: 'Cyber crime helpline — free, round the clock.',
       heroTitle: 'Don\'t Get Scammed. Check Before You Click.',
       heroLede: 'Paste the suspicious message, learn why, and know what to do next — calmly. Ruko answers every question too.',
       heroChatBtn: 'Talk to Ruko',
@@ -3821,6 +3930,29 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
   }
 
 
+  /* NEW · scroll progress bar at the top of the page */
+  function initScrollProgress() {
+    var bar = $('#scrollProgress');
+    if (!bar) return;
+    var ticking = false;
+    function update() {
+      var d = document.documentElement;
+      var max = (d.scrollHeight - d.clientHeight) || 1;
+      var pct = Math.max(0, Math.min(100, (d.scrollTop / max) * 100));
+      bar.style.width = pct + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        if (window.requestAnimationFrame) requestAnimationFrame(update);
+        else update();
+      }
+    }, { passive: true });
+    update();
+  }
+
+
   /* =====================================================================
      INIT
      ===================================================================== */
@@ -3860,6 +3992,7 @@ h1,h2,h3,.display,.sec-title,.quiz-score,.stat b,.tcard-n{font-family:var(--font
     setLang('hi');   // Hindi by default
     initDesign();   /* NEW: scroll reveal + stat count-ups */
     initIntro();     /* NEW: first-visit intro video */
+    initScrollProgress(); /* NEW: top scroll-progress bar */
   }
 
   if (document.readyState === 'loading') {
